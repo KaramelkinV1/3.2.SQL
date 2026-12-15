@@ -5,6 +5,10 @@ plugins {
 group = 'ru.netology'
 version = '1.0-SNAPSHOT'
 
+sourceCompatibility = 11
+compileJava.options.encoding = 'UTF-8'
+compileTestJava.options.encoding = 'UTF-8'
+
 repositories {
     mavenCentral()
 }
@@ -13,8 +17,20 @@ dependencies {
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Selenide — UI-автотесты
+    testImplementation 'com.codeborne:selenide:6.19.1'
+    // Генерация тестовых данных
+    testImplementation 'com.github.javafaker:javafaker:1.0.2'
+    // Работа с базой данных через Apache DBUtils
+    testImplementation 'commons-dbutils:commons-dbutils:1.8.1'
+    // Драйвер MySQL для тестов
+    testRuntimeOnly 'com.mysql:mysql-connector-j:8.3.0'
 }
 
 test {
     useJUnitPlatform()
+    systemProperty 'selenide.headless', System.getProperty('selenide.headless')
+    systemProperty 'chromeoptions.prefs',
+            System.getProperty('chromeoptions.prefs', 'profile.password_manager_leak_detection=false')
 }
