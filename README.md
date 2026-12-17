@@ -69,4 +69,4 @@
 не появляется. Тест `shouldBlockUserAfterThreeInvalidPasswordAttempts` в
 `LoginTest` включён в сборку и падает, пока дефект SUT не исправлен.
 После исправления приложения тест должен проходить. Подробное описание
-для issue — в `BUGS.md`.
+для issue — в `BUGS.md`. Репорт: [#1](https://github.com/KaramelkinV1/3.2.SQL/issues/1).

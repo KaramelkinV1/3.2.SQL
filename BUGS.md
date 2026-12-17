@@ -1,5 +1,7 @@
 # Баг: пользователь не блокируется после трёх неверных попыток ввода пароля
 
+Issue: [#1 — пользователь не блокируется после трёх неверных попыток ввода пароля](https://github.com/KaramelkinV1/3.2.SQL/issues/1)
+
 ## Окружение
 
 - SUT: `artifacts/app-deadline.jar` (MySQL 8, `app-deadline.jar`)
