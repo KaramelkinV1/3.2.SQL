@@ -31,4 +31,5 @@
 ## Тест в проекте
 
 `ru.netology.test.LoginTest#shouldBlockUserAfterThreeInvalidPasswordAttempts`
-(помечен `@Disabled` до исправления SUT; после исправления аннотацию нужно убрать).
+включён в сборку и падает из-за дефекта SUT. После исправления приложения
+тест должен проходить.

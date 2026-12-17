@@ -15,8 +15,4 @@ public class DashboardPage {
                 .shouldBe(visible)
                 .shouldHave(text("Личный кабинет"));
     }
-
-    public SelenideElement getHeading() {
-        return heading;
-    }
 }

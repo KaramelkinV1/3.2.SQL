@@ -3,14 +3,12 @@ package ru.netology.test;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import ru.netology.data.DataHelper;
 import ru.netology.data.SQLHelper;
 import ru.netology.page.LoginPage;
 
-import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.open;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -51,9 +49,7 @@ public class LoginTest {
         var authInfo = DataHelper.getValidAuthInfo();
         var verificationPage = loginPage.validLogin(authInfo);
         var verificationCode = SQLHelper.getVerificationCode(authInfo.getLogin());
-        var dashboardPage = verificationPage.validVerify(verificationCode);
-
-        dashboardPage.getHeading().shouldHave(text("Личный кабинет"));
+        verificationPage.validVerify(verificationCode);
     }
 
     @Test
@@ -84,9 +80,6 @@ public class LoginTest {
     }
 
     @Test
-    @Disabled("Баг SUT: app-deadline.jar не блокирует пользователя после трёх "
-            + "неверных попыток ввода пароля (см. BUGS.md). Тест нужно включить "
-            + "после исправления SUT.")
     @DisplayName("Пользователь блокируется после трёх неверных попыток ввода пароля")
     void shouldBlockUserAfterThreeInvalidPasswordAttempts() {
         var validAuthInfo = DataHelper.getValidAuthInfo();

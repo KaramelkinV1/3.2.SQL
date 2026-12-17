@@ -26,6 +26,10 @@ dependencies {
     testImplementation 'commons-dbutils:commons-dbutils:1.8.1'
     // Драйвер MySQL для тестов
     testRuntimeOnly 'com.mysql:mysql-connector-j:8.3.0'
+
+    // Lombok для генерации шаблонного кода тестовых классов
+    testCompileOnly 'org.projectlombok:lombok:1.18.34'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.34'
 }
 
 test {

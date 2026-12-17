@@ -1,6 +1,7 @@
 package ru.netology.data;
 
 import com.github.javafaker.Faker;
+import lombok.Value;
 
 import java.util.Locale;
 
@@ -11,27 +12,10 @@ public class DataHelper {
     private DataHelper() {
     }
 
+    @Value
     public static class AuthInfo {
-        private final String login;
-        private final String password;
-
-        public AuthInfo(String login, String password) {
-            this.login = login;
-            this.password = password;
-        }
-
-        public String getLogin() {
-            return login;
-        }
-
-        public String getPassword() {
-            return password;
-        }
-
-        @Override
-        public String toString() {
-            return "AuthInfo{login='" + login + "'}";
-        }
+        String login;
+        String password;
     }
 
     /**
@@ -39,13 +23,6 @@ public class DataHelper {
      */
     public static AuthInfo getValidAuthInfo() {
         return new AuthInfo("vasya", "qwerty123");
-    }
-
-    /**
-     * Второй валидный пользователь из демо-данных SUT.
-     */
-    public static AuthInfo getSecondValidAuthInfo() {
-        return new AuthInfo("petya", "123qwerty");
     }
 
     /**
@@ -60,16 +37,6 @@ public class DataHelper {
      */
     public static AuthInfo getAuthInfoWithInvalidLogin() {
         return new AuthInfo(FAKER.name().username(), "qwerty123");
-    }
-
-    /**
-     * Случайный пользователь, которого нет в базе данных.
-     */
-    public static AuthInfo generateRandomUser() {
-        return new AuthInfo(
-                FAKER.name().username(),
-                FAKER.internet().password()
-        );
     }
 
     /**
